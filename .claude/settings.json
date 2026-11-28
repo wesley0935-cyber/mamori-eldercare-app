@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "permissions": {
+    "allow": [
+      "Bash(git status:*)",
+      "Bash(git log:*)",
+      "Bash(git diff:*)",
+      "Bash(git show:*)",
+      "Bash(git branch:*)",
+      "Bash(npx tsc:*)",
+      "Bash(node --check:*)",
+      "Bash(node -c:*)",
+      "Bash(adb devices)",
+      "Bash(adb -s:*)",
+      "Bash(adb install:*)",
+      "Bash(adb reconnect)",
+      "Bash(adb kill-server)",
+      "Bash(adb start-server)",
+      "PowerShell(git status:*)",
+      "PowerShell(git log:*)",
+      "PowerShell(git diff:*)",
+      "PowerShell(git show:*)",
+      "PowerShell(git branch:*)",
+      "PowerShell(npx tsc:*)",
+      "PowerShell(node --check:*)",
+      "PowerShell(adb devices)",
+      "PowerShell(adb -s:*)",
+      "PowerShell(adb install:*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "bash",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-ts-encoding.js\"",
+            "statusMessage": "Checking for unsafe PowerShell encoding edits..."
+          }
+        ]
+      }
+    ]
+  }
+}
